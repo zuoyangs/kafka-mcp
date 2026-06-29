@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-mcp
+  namespace: <your-namespace>
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-mcp
+  template:
+    metadata:
+      labels:
+        app: kafka-mcp
+    spec:
+      imagePullSecrets:
+      - name: harbor-secret
+      containers:
+      - name: kafka-mcp
+        image: <your-registry>/infra/kafka-mcp:v1.0.0
+        imagePullPolicy: Always
+        args:
+        - "-transport"
+        - "http"
+        - "-addr"
+        - ":8082"
+        ports:
+        - containerPort: 8082
+        env:
+        - name: TZ
+          value: "Asia/Shanghai"
+        - name: MCP_PORT
+          value: "8082"
+        readinessProbe:
+          tcpSocket:
+            port: 8082
+          initialDelaySeconds: 2
+          periodSeconds: 3
+        livenessProbe:
+          tcpSocket:
+            port: 8082
+          initialDelaySeconds: 5
+          periodSeconds: 10

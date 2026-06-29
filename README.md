@@ -8,6 +8,7 @@
 
 yaml配置示例：
 
+```yaml
 default_cluster: production
 
 clusters:
@@ -29,6 +30,7 @@ clusters:
     brokers: [localhost:9092]
     kafka_version: "2.2"
     auth_type: none
+```
 
 ## 认证方式
 
@@ -154,6 +156,7 @@ go build -o kafka-mcp-server .
 
 ## MCP 集成
 
+```json
 {
   "mcpServers": {
     "kafka": {
@@ -162,3 +165,4 @@ go build -o kafka-mcp-server .
     }
   }
 }
+```
